@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans;
+  }
+}
+
+@layer components {
+  .ts-card {
+    @apply bg-white border border-slate-200 rounded-xl shadow-sm;
+  }
+  .ts-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-navy-800 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .ts-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50;
+  }
+  .ts-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-tealbrand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-tealbrand-700 disabled:opacity-50;
+  }
+  .ts-input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-100;
+  }
+  .ts-label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1;
+  }
+  .ts-table-th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 bg-slate-50 border-b border-slate-200;
+  }
+  .ts-table-td {
+    @apply px-4 py-3 text-sm text-slate-700 border-b border-slate-100 align-middle;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
