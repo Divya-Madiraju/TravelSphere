@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: travelsphere-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-travelsphere}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-travelsphere}
+      POSTGRES_DB: ${POSTGRES_DB:-travelsphere}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-travelsphere}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: travelsphere-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: travelsphere-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-travelsphere}:${POSTGRES_PASSWORD:-travelsphere}@postgres:5432/${POSTGRES_DB:-travelsphere}
+      REDIS_URL: redis://redis:6379/0
+      ENABLE_REDIS: "true"
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-use-long-random-secret}
+      CORS_ORIGINS: http://localhost,http://localhost:80,http://localhost:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads:/app/uploads
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: travelsphere-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  pgdata:
+  uploads:
