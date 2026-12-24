@@ -10,6 +10,7 @@ from app.models.tour import TourGuide, TourPackage, TourSchedule, TourReview
 from app.models.booking import CancellationPolicy, Booking, BookingItem, BookingPassenger, BookingEvent
 from app.models.itinerary import Itinerary, ItineraryDay, ItineraryItem
 from app.models.crm import Customer, CommunicationRecord, TravelInquiry, LoyaltyAccount, LoyaltyTransaction, SupportTicket
+from app.models.supplier import Supplier, SupplierContract
 
 __all__ = [
     "Base", "Organization", "Agency", "Branch", "OrganizationSetting",
@@ -21,4 +22,5 @@ __all__ = [
     "CancellationPolicy", "Booking", "BookingItem", "BookingPassenger", "BookingEvent",
     "Itinerary", "ItineraryDay", "ItineraryItem",
     "Customer", "CommunicationRecord", "TravelInquiry", "LoyaltyAccount", "LoyaltyTransaction", "SupportTicket",
+    "Supplier", "SupplierContract",
 ]
