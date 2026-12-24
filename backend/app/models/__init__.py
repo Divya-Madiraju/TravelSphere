@@ -18,6 +18,7 @@ from app.models.enterprise import (
     CorporateAccount, ApprovalRequest, GroupTrip, MarketingCampaign, AffiliatePartner,
     TravelVoucher, TourismEvent, KnowledgeArticle, ComplianceRecord, BudgetPlan, Franchise,
 )
+from app.models.automation import Notification, AutomationWorkflow, WorkflowRun
 
 __all__ = [
     "Base", "Organization", "Agency", "Branch", "OrganizationSetting",
@@ -35,4 +36,5 @@ __all__ = [
     "Employee", "AttendanceRecord", "LeaveRequest", "EmployeeTask",
     "CorporateAccount", "ApprovalRequest", "GroupTrip", "MarketingCampaign", "AffiliatePartner",
     "TravelVoucher", "TourismEvent", "KnowledgeArticle", "ComplianceRecord", "BudgetPlan", "Franchise",
+    "Notification", "AutomationWorkflow", "WorkflowRun",
 ]
