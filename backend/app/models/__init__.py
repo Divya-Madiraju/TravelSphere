@@ -4,9 +4,11 @@ from app.models.organization import Organization, Agency, Branch, OrganizationSe
 from app.models.auth import User, Role, Permission, UserSession, MFAConfig
 from app.models.audit import AuditLog
 from app.models.destination import Country, City, Destination, Attraction, DestinationReview
+from app.models.hotel import Hotel, RoomCategory, HotelRoom, RoomAvailability, SeasonalRate, HotelReview, HousekeepingTask
 
 __all__ = [
     "Base", "Organization", "Agency", "Branch", "OrganizationSetting",
     "User", "Role", "Permission", "UserSession", "MFAConfig", "AuditLog",
     "Country", "City", "Destination", "Attraction", "DestinationReview",
+    "Hotel", "RoomCategory", "HotelRoom", "RoomAvailability", "SeasonalRate", "HotelReview", "HousekeepingTask",
 ]
