@@ -12,6 +12,7 @@ from app.models.itinerary import Itinerary, ItineraryDay, ItineraryItem
 from app.models.crm import Customer, CommunicationRecord, TravelInquiry, LoyaltyAccount, LoyaltyTransaction, SupportTicket
 from app.models.supplier import Supplier, SupplierContract
 from app.models.finance import Payment, Refund, Invoice, Expense, Commission, SupplierSettlement
+from app.models.document import TravelDocument, VisaApplication, InsuranceRecord
 
 __all__ = [
     "Base", "Organization", "Agency", "Branch", "OrganizationSetting",
@@ -25,4 +26,5 @@ __all__ = [
     "Customer", "CommunicationRecord", "TravelInquiry", "LoyaltyAccount", "LoyaltyTransaction", "SupportTicket",
     "Supplier", "SupplierContract",
     "Payment", "Refund", "Invoice", "Expense", "Commission", "SupplierSettlement",
+    "TravelDocument", "VisaApplication", "InsuranceRecord",
 ]
