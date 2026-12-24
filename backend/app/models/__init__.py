@@ -13,6 +13,7 @@ from app.models.crm import Customer, CommunicationRecord, TravelInquiry, Loyalty
 from app.models.supplier import Supplier, SupplierContract
 from app.models.finance import Payment, Refund, Invoice, Expense, Commission, SupplierSettlement
 from app.models.document import TravelDocument, VisaApplication, InsuranceRecord
+from app.models.employee import Employee, AttendanceRecord, LeaveRequest, EmployeeTask
 
 __all__ = [
     "Base", "Organization", "Agency", "Branch", "OrganizationSetting",
@@ -27,4 +28,5 @@ __all__ = [
     "Supplier", "SupplierContract",
     "Payment", "Refund", "Invoice", "Expense", "Commission", "SupplierSettlement",
     "TravelDocument", "VisaApplication", "InsuranceRecord",
+    "Employee", "AttendanceRecord", "LeaveRequest", "EmployeeTask",
 ]
