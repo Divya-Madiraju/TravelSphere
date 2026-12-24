@@ -9,10 +9,13 @@ import { TravellerHomePage } from './pages/traveller/TravellerHomePage';
 import { DestinationsPage } from './pages/traveller/DestinationsPage';
 import { HotelsPage } from './pages/traveller/HotelsPage';
 import { FlightsPage } from './pages/traveller/FlightsPage';
+import { TravellerTransportPage } from './pages/traveller/TravellerTransportPage';
 import { ToursPage } from './pages/traveller/ToursPage';
 import { MyBookingsPage } from './pages/traveller/MyBookingsPage';
+import { TravellerPaymentsPage } from './pages/traveller/TravellerPaymentsPage';
 import { ItinerariesPage } from './pages/traveller/ItinerariesPage';
 import { TravellerDocumentsPage } from './pages/traveller/TravellerDocumentsPage';
+import { TravellerProfilePage } from './pages/traveller/TravellerProfilePage';
 import { SupportPage } from './pages/traveller/SupportPage';
 import { ExecutiveDashboardPage } from './pages/admin/ExecutiveDashboardPage';
 import { AnalyticsBiPage } from './pages/admin/AnalyticsBiPage';
@@ -61,10 +64,13 @@ export function AppRoutes() {
         <Route path="/destinations" element={<DestinationsPage />} />
         <Route path="/hotels" element={<HotelsPage />} />
         <Route path="/flights" element={<FlightsPage />} />
+        <Route path="/transport" element={<TravellerTransportPage />} />
         <Route path="/tours" element={<ToursPage />} />
         <Route path="/bookings" element={<RequireAuth><MyBookingsPage /></RequireAuth>} />
+        <Route path="/payments" element={<RequireAuth><TravellerPaymentsPage /></RequireAuth>} />
         <Route path="/itineraries" element={<RequireAuth><ItinerariesPage /></RequireAuth>} />
         <Route path="/documents" element={<RequireAuth><TravellerDocumentsPage /></RequireAuth>} />
+        <Route path="/profile" element={<RequireAuth><TravellerProfilePage /></RequireAuth>} />
         <Route path="/support" element={<SupportPage />} />
       </Route>
 

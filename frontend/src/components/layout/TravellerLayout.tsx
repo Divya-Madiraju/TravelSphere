@@ -8,10 +8,12 @@ const NAV = [
   { to: '/destinations', label: 'Destinations' },
   { to: '/hotels', label: 'Hotels' },
   { to: '/flights', label: 'Flights' },
+  { to: '/transport', label: 'Transport' },
   { to: '/tours', label: 'Tours' },
   { to: '/itineraries', label: 'Itineraries' },
-  { to: '/bookings', label: 'My Bookings' },
-  { to: '/documents', label: 'Documents' },
+  { to: '/bookings', label: 'Bookings' },
+  { to: '/payments', label: 'Payments' },
+  { to: '/documents', label: 'Docs' },
   { to: '/support', label: 'Support' },
 ];
 
@@ -24,21 +26,21 @@ export function TravellerLayout() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2 font-semibold text-navy-900">
+          <Link to="/" className="flex items-center gap-2 font-semibold text-navy-900 shrink-0">
             <span className="h-8 w-8 rounded-lg bg-navy-900 text-white flex items-center justify-center">
               <Globe2 className="h-4 w-4" />
             </span>
             <span className="text-lg tracking-tight">TravelSphere</span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-0.5">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-md text-sm font-medium transition ${
+                  `px-2.5 py-1.5 rounded-md text-xs font-medium transition ${
                     isActive ? 'bg-navy-50 text-navy-900' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`
                 }
@@ -48,15 +50,17 @@ export function TravellerLayout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {isAdmin && (
               <Link to="/admin" className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-navy-200 bg-navy-50 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:bg-navy-100">
-                <ShieldCheck className="h-3.5 w-3.5" /> Enterprise Console
+                <ShieldCheck className="h-3.5 w-3.5" /> Admin
               </Link>
             )}
             {user ? (
               <div className="flex items-center gap-2">
-                <span className="hidden md:inline text-sm text-slate-600 font-medium">{user.full_name}</span>
+                <Link to="/profile" className="hidden md:inline text-xs text-slate-700 font-medium hover:text-navy-900 hover:underline">
+                  {user.full_name}
+                </Link>
                 <button
                   onClick={() => {
                     logout();
@@ -73,13 +77,13 @@ export function TravellerLayout() {
                 Sign In
               </Link>
             )}
-            <button onClick={() => setOpen(!open)} className="lg:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100" aria-label="Toggle menu">
+            <button onClick={() => setOpen(!open)} className="xl:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100" aria-label="Toggle menu">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
         {open && (
-          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-col gap-1">
+          <div className="xl:hidden border-t border-slate-200 bg-white px-4 py-3 grid grid-cols-2 sm:grid-cols-3 gap-1">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}
@@ -92,6 +96,11 @@ export function TravellerLayout() {
                 {item.label}
               </NavLink>
             ))}
+            {user && (
+              <Link to="/profile" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md text-sm font-medium text-slate-600">
+                Profile & MFA
+              </Link>
+            )}
           </div>
         )}
       </header>
