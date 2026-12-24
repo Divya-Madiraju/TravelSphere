@@ -9,6 +9,8 @@ from app.main import app
 
 @pytest.fixture()
 def test_db():
+    if hasattr(app.state, "rate_limiter"):
+        app.state.rate_limiter.reset()
     engine = create_engine(
         "sqlite://",
         connect_args={"check_same_thread": False},
