@@ -14,6 +14,10 @@ from app.models.supplier import Supplier, SupplierContract
 from app.models.finance import Payment, Refund, Invoice, Expense, Commission, SupplierSettlement
 from app.models.document import TravelDocument, VisaApplication, InsuranceRecord
 from app.models.employee import Employee, AttendanceRecord, LeaveRequest, EmployeeTask
+from app.models.enterprise import (
+    CorporateAccount, ApprovalRequest, GroupTrip, MarketingCampaign, AffiliatePartner,
+    TravelVoucher, TourismEvent, KnowledgeArticle, ComplianceRecord, BudgetPlan, Franchise,
+)
 
 __all__ = [
     "Base", "Organization", "Agency", "Branch", "OrganizationSetting",
@@ -29,4 +33,6 @@ __all__ = [
     "Payment", "Refund", "Invoice", "Expense", "Commission", "SupplierSettlement",
     "TravelDocument", "VisaApplication", "InsuranceRecord",
     "Employee", "AttendanceRecord", "LeaveRequest", "EmployeeTask",
+    "CorporateAccount", "ApprovalRequest", "GroupTrip", "MarketingCampaign", "AffiliatePartner",
+    "TravelVoucher", "TourismEvent", "KnowledgeArticle", "ComplianceRecord", "BudgetPlan", "Franchise",
 ]
