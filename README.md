@@ -2,53 +2,72 @@
 
 **Enterprise Travel, Tourism, Booking and Business Intelligence Management Platform**
 
-TravelSphere is a full-stack, modular, multi-tenant enterprise travel and tourism ecosystem integrating travel bookings, accommodation management, flights and ground transportation, intelligent itinerary planning, tour operations, customer relationship management, payments and financial accounting, travel agency operations, automation workflows, and AI/ML-powered business intelligence.
+TravelSphere is a full-stack, multi-tenant travel and tourism software platform unifying travel bookings, hotel/accommodation management, flights & ground transportation, intelligent itinerary planning, tour operations, Travel CRM, tokenized payments & financial accounting, corporate travel, automation workflows, and AI/ML business intelligence.
 
-> **Sandbox & Synthetic Data Notice:** All seeded hotels, flights, tours, prices, bookings, and payment flows in development are clearly marked synthetic/sandbox records (`is_sandbox=True`) and are never presented as live external GDS/supplier inventory. Core functionality operates without mandatory paid API keys through replaceable provider adapters.
+> **Sandbox Data & Adapter Transparency:** Seeded demo inventory, prices, bookings, weather/map lookups, and payment flows run through zero-cost replaceable adapters and are explicitly flagged `is_sandbox=True` / `Sandbox Data`. No live charges or external GDS bookings occur.
 
-## Architecture Overview
+## Technology Stack
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Recharts, Vitest, Playwright
-- **Backend:** Python, FastAPI, SQLAlchemy 2.x, Pydantic v2, Alembic, REST API (`/api/v1`)
-- **Database & Cache:** PostgreSQL (primary production database), Redis (caching & background coordination, with safe in-memory fallback for standalone development)
-- **AI / Machine Learning:** NumPy, Pandas, Scikit-learn (demand & revenue forecasting, hybrid recommendations, dynamic pricing suggestions, churn prediction, CLV/RFM segmentation, fraud anomaly detection, review sentiment analysis, destination intelligence)
-- **Testing & DevOps:** Pytest, Vitest, Playwright, Docker, Docker Compose, GitHub Actions CI, CLOC
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Recharts, Vitest, Playwright
+- **Backend:** Python 3.12+/3.14, FastAPI, SQLAlchemy 2.x, Pydantic v2, Alembic, ReportLab, OpenPyXL
+- **Database & Cache:** PostgreSQL 16 (primary), Redis 7 (caching & distributed locks with safe in-memory fallback)
+- **AI / ML:** NumPy, Pandas, Scikit-learn (`Ridge`, `RandomForestClassifier`, `KMeans`, `IsolationForest`, `TfidfVectorizer`)
+- **DevOps & CI:** Docker, Docker Compose, Nginx, GitHub Actions (real PostgreSQL 16 + Redis 7 services)
 
-## Key Capabilities
+## Dual Experiences
 
-| Area | Modules |
+| Experience | Key Workspaces |
 |---|---|
-| **Core Travel Operations** | Centralized Booking Engine, Hotels & Rooms (ADR/RevPAR/Housekeeping), Flights & Airlines, Ground Transportation & Fleet, Tours & Packages, Destinations & Attractions, Multi-Day Itinerary Planner & PDF Export |
-| **Business Management** | Travel CRM & Loyalty, Support Tickets, Suppliers & Contracts, Payments & Refunds (tokenized sandbox, zero raw card storage), Finance Ledger (P&L, Cash Flow, Commissions), Travel Documents (Passport/Visa/Insurance tracking), Employees & HR, Multi-Tenant Agencies & Branches |
-| **Enterprise Suite** | Corporate Travel & Policies, Approval Workflows, Group Trips, Marketing Campaigns, Affiliate Partners, Tourism Events, Vouchers, Gift Packages, Subscriptions, Franchises, Knowledge Base, Compliance, Budget Planning |
-| **BI & Analytics** | Executive Dashboard, Hotel/Travel/Financial/Agent Analytics, Market Research, CSV/Excel/PDF Exports, Scheduled Reports |
-| **AI & Machine Learning** | Demand Forecasting, Revenue Forecasting, Hybrid Recommendations, Dynamic Pricing (human-approved), Churn Prediction, CLV/Segmentation, Fraud Detection, Sentiment Analysis, Destination Intelligence |
-| **Automation & Security** | Event-driven Workflows, Retry/Execution History, Notifications Center, JWT + Refresh Auth, RBAC, MFA (TOTP), Tenant Isolation, Rate Limiting, Audit Logging |
+| **Traveller Portal (`/`)** | Discovery Home (with AI Recommendations), Destinations & Attractions, Hotels & Live Availability, Flights & Fare Comparison, Ground Transport, Tour Packages, My Bookings (Sandbox Pay/Cancel), Multi-Day Itineraries (Conflict Check, Route Optimizer, PDF Export), Payments & PDF Invoices, Masked Travel Documents/Visa/Insurance, Profile & TOTP MFA, Support & Knowledge Base |
+| **Enterprise Admin (`/admin`)** | Executive BI Dashboard, Analytics & CSV/Excel/PDF Exports, AI/ML Intelligence Hub (8 Models), Booking Operations, Hotels (Occupancy/ADR/RevPAR/Front-Desk), Flights & Transport Fleet, Tours & Destinations CMS, Travel CRM & Tickets, Suppliers & Contracts, Finance & P&L, Corporate Travel/Approvals/Groups/Campaigns/Vouchers/Franchises/Budgets/Compliance, Documents & Visa Desk, HR/Employees, Automation & Reminder Scanner, Security Audit Trail |
 
-## Repository Structure
+## Seeded Demo Accounts
 
-```text
-TravelSphere/
-├── backend/              # FastAPI backend, ORM models, services, ML, Alembic, pytest
-├── frontend/             # React + TypeScript + Vite dual-experience app & tests
-├── docs/                 # Architecture, API, Database, Security, ML & Deployment docs
-├── scripts/              # Verification, seeding, and CLOC reporting scripts
-├── .github/workflows/    # CI/CD automation (PostgreSQL, Redis, Pytest, Vitest, Build)
-└── docker-compose.yml    # Full-stack local orchestration
-```
+Run `python -m app.seeds.run_seed` inside `backend/`:
+
+| Role | Email | Password |
+|---|---|---|
+| Enterprise Admin | `admin@travelsphere.demo` | `DemoAdmin123!` |
+| Travel Agent | `agent@travelsphere.demo` | `DemoAgent123!` |
+| Hotel Manager | `hotel@travelsphere.demo` | `DemoHotel123!` |
+| Traveller | `traveller@travelsphere.demo` | `DemoTrip123!` |
 
 ## Quick Start
 
-See [docs/deployment.md](docs/deployment.md) and [docs/architecture.md](docs/architecture.md) for setup instructions.
-
+### Option A: Docker Compose (PostgreSQL 16 + Redis 7 + FastAPI + Nginx)
 ```bash
-# Copy environment template
 cp .env.example .env
-
-# Run with Docker Compose (PostgreSQL 16 + Redis 7 + Backend + Frontend)
-docker compose up --build
+docker compose up --build -d
 ```
 
-## License
+### Option B: Local Development
+```bash
+# Backend
+cd backend
+python -m venv .venv && .venv/Scripts/activate   # or source .venv/bin/activate
+pip install -r requirements.txt
+python -m app.seeds.run_seed
+uvicorn app.main:app --reload --port 8000
 
-MIT License — Educational & Enterprise Reference Implementation.
+# Frontend (new terminal)
+cd frontend
+npm install
+npm run dev
+```
+
+## Verification Commands
+
+```bash
+cd backend && pytest
+cd frontend && npm run typecheck && npm run test && npm run build
+python scripts/verify_repo.py
+python scripts/count_loc.py
+```
+
+## Documentation
+
+- [Architecture](docs/architecture.md) · [ADRs](docs/adr.md)
+- [REST API Reference](docs/api_reference.md) · [Database Schema](docs/database.md)
+- [AI/ML Methodology](docs/ml_methodology.md) · [Security & Compliance](docs/security.md)
+- [Frontend Design System](docs/frontend_architecture.md) · [User Guide](docs/user_guide.md)
+- [Testing Guide](docs/testing.md) · [Deployment](docs/deployment.md) · [Runbook](docs/runbook.md)
