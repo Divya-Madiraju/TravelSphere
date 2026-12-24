@@ -8,6 +8,7 @@ from app.models.hotel import Hotel, RoomCategory, HotelRoom, RoomAvailability, S
 from app.models.transport import Airline, Flight, TransportProvider, Vehicle, Driver, VehicleMaintenanceRecord, TransferSchedule
 from app.models.tour import TourGuide, TourPackage, TourSchedule, TourReview
 from app.models.booking import CancellationPolicy, Booking, BookingItem, BookingPassenger, BookingEvent
+from app.models.itinerary import Itinerary, ItineraryDay, ItineraryItem
 
 __all__ = [
     "Base", "Organization", "Agency", "Branch", "OrganizationSetting",
@@ -17,4 +18,5 @@ __all__ = [
     "Airline", "Flight", "TransportProvider", "Vehicle", "Driver", "VehicleMaintenanceRecord", "TransferSchedule",
     "TourGuide", "TourPackage", "TourSchedule", "TourReview",
     "CancellationPolicy", "Booking", "BookingItem", "BookingPassenger", "BookingEvent",
+    "Itinerary", "ItineraryDay", "ItineraryItem",
 ]
